@@ -44,3 +44,26 @@ This file contains the `terraform` image that controls deployments of the infras
 ## Terraform
 
 Terraform is managed via a Docker container. The state backend is securely maintained on terraform cloud.
+
+## Local security and build verification
+
+Use Node.js 22 and Python 3.11 or newer. The contact frontend uses Next.js
+static export (`amplify-email/out`); production Amplify configuration is
+still generated outside Git. To verify without production credentials:
+
+```bash
+npm ci --ignore-scripts
+npm audit --audit-level=low
+(cd amplify-email && npm ci --ignore-scripts && npm run lint && sh scripts/verify-static-build.sh && npm audit --audit-level=low)
+(cd amplify/backend/function/contactformuploader/src && npm ci --ignore-scripts && npm test && npm audit --audit-level=low)
+poetry lock --check
+poetry install --no-root
+poetry run pre-commit --version
+git submodule update --init --recursive
+(cd dev-knot && hugo --minify)
+```
+
+The synthetic frontend build script refuses to overwrite any existing
+`src/aws-exports.js` configuration. It uses an invalid reserved endpoint,
+not a live AppSync API. The Lambda unit tests mock SES and send no email.
+Production contact-form integration and deployment require separate review.
