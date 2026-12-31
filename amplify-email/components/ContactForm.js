@@ -10,7 +10,7 @@ import {
   useToast,
 } from '@chakra-ui/react'
 import { useState } from 'react'
-import { API } from 'aws-amplify'
+import { generateClient } from 'aws-amplify/api'
 import { createCandidate } from '../../src/graphql/mutations'
 
 
@@ -26,7 +26,7 @@ export const ContactForm = ({ initialRef, onClose }) => {
     const { name, email } = formState
     if (name && email) {
       try {
-        await API.graphql({
+        await generateClient().graphql({
           query: createCandidate,
           variables: {
             input: {

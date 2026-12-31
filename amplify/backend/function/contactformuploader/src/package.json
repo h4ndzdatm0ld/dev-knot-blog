@@ -5,9 +5,12 @@
   "main": "index.js",
   "license": "Apache-2.0",
   "dependencies": {
-    "aws-sdk": "2.1382.0"
+    "@aws-sdk/client-ses": "3.1200.0"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.92"
+  },
+  "scripts": {
+    "test": "node --test"
   }
 }

@@ -5,7 +5,7 @@ description = "DevKnot Blog"
 authors = ["h4ndzdatm0ld <hugotinoco@icloud.com>"]
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 
 [tool.poetry.dev-dependencies]
 pre-commit = "^2.20.0"

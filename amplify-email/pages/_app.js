@@ -1,5 +1,5 @@
 import { ChakraProvider } from '@chakra-ui/react'
-import Amplify from '@aws-amplify/core'
+import { Amplify } from 'aws-amplify'
 import config from '../../src/aws-exports'
 import theme from '../components/theme';
 Amplify.configure(config)
