@@ -13,7 +13,11 @@ terraform {
   }
 }
 
-provider "aws" {}
+# The retirement workflow must supply the independently verified personal
+# account. Existing non-retirement plans keep their historical behavior.
+provider "aws" {
+  allowed_account_ids = var.retirement_expected_account_id == "" ? null : [var.retirement_expected_account_id]
+}
 
 resource "aws_amplify_app" "dev-knot-app" {
   name                        = var.blog_name
